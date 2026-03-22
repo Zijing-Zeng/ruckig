@@ -1,7 +1,7 @@
 #include <array>
-#include <format>
 #include <string>
 
+#include <ruckig/utils.hpp>
 #include <ruckig/ruckig.hpp>
 
 #include <nanobind/nanobind.h>
@@ -57,7 +57,7 @@ limited by velocity, acceleration, and jerk constraints.";
         .def_ro("max", &Bound::max)
         .def_ro("t_min", &Bound::t_min)
         .def_ro("t_max", &Bound::t_max)
-        .def("__repr__", [](const Bound& ext) { return std::format("[{}, {}]", ext.min, ext.max); });
+        .def("__repr__", [](const Bound& ext) { return ruckig::format("[{}, {}]", ext.min, ext.max); });
 
     nb::class_<Trajectory<DynamicDOFs>>(m, "Trajectory")
         .def(nb::init<size_t>(), "dofs"_a)

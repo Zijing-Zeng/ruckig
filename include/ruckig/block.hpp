@@ -1,10 +1,10 @@
 #pragma once
 
 #include <algorithm>
-#include <format>
 #include <limits>
 #include <numeric>
 #include <optional>
+#include <sstream>
 #include <string>
 
 #include <ruckig/profile.hpp>
@@ -147,14 +147,16 @@ public:
     }
 
     std::string to_string() const {
-        std::string result = std::format("[{} ", t_min);
+        std::ostringstream result;
+        result << "[" << t_min << " ";
         if (a) {
-            result += std::format("{}] [{} ", a->left, a->right);
+            result << a->left << "] [" << a->right << " ";
         }
         if (b) {
-            result += std::format("{}] [{} ", b->left, b->right);
+            result << b->left << "] [" << b->right << " ";
         }
-        return result + "-";
+        result << "-";
+        return result.str();
     }
 };
 

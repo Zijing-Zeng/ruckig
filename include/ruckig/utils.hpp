@@ -39,6 +39,30 @@ inline std::string join(const Vector& array, bool high_precision = false) {
     return ss.str();
 }
 
+inline void format_impl(std::ostringstream& ss, const std::string& fmt) {
+    ss << fmt;
+}
+
+template<typename T, typename... Args>
+inline void format_impl(std::ostringstream& ss, const std::string& fmt, T&& value, Args&&... args) {
+    const size_t pos = fmt.find("{}");
+    if (pos == std::string::npos) {
+        ss << fmt;
+        return;
+    }
+
+    ss << fmt.substr(0, pos);
+    ss << std::forward<T>(value);
+    format_impl(ss, fmt.substr(pos + 2), std::forward<Args>(args)...);
+}
+
+template<typename... Args>
+inline std::string format(const std::string& fmt, Args&&... args) {
+    std::ostringstream ss;
+    format_impl(ss, fmt, std::forward<Args>(args)...);
+    return ss.str();
+}
+
 
 //! Integrate with constant jerk for duration t. Returns new position, new velocity, and new acceleration.
 inline std::tuple<double, double, double> integrate(double t, double p0, double v0, double a0, double j) {
